@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | Dasun Anupiya</title>
+    <link rel="icon" type="image/png" href="media/images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .project-detail-section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .project-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .project-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-header p {
+            color: #4ecdc4;
+            font-size: 1.2rem;
+        }
+
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-info {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .project-image {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            /* Changed from flex */
+        }
+
+        .slider-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            box-sizing: border-box;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide img,
+        .slide iframe {
+            max-width: 100%;
+            max-height: 600px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: #4ecdc4;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(78, 205, 196, 0.8);
+            color: white;
+        }
+
+        .prev-arrow {
+            left: 10px;
+        }
+
+        .next-arrow {
+            right: 10px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .project-features {
+            margin-top: 2rem;
+        }
+
+        .project-features h3 {
+            color: #4ecdc4;
+            margin-bottom: 1rem;
+        }
+
+        .project-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .project-features li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .project-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #4ecdc4;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #4ecdc4;
+            color: #4ecdc4;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: rgba(78, 205, 196, 0.2);
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+
+    <!-- Smart Greenhouse Monitoring Project -->
+    <section id="smart-greenhouse" class="project-detail-section">
+        <div class="project-header">
+            <h1>Myco Mushroom Smart Greenhouse Monitoring System</h1>
+            <p>IoT-based environmental monitoring & remote control for mushroom cultivation</p>
+        </div>
+
+        <div class="project-content">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p>
+                    A smart greenhouse monitoring and control system designed specifically for mushroom
+                    cultivation. The system uses an ESP32 microcontroller to continuously monitor critical
+                    environmental parameters such as temperature, humidity, CO₂ levels, soil moisture,
+                    and ambient light. A React-based web application enables real-time monitoring and
+                    remote control of greenhouse devices over Wi-Fi, ensuring optimal growing conditions
+                    for Myco mushroom production.
+                </p>
+
+                <div class="tech-stack">
+                    <span class="tech-tag">ESP32</span>
+                    <span class="tech-tag">DHT22</span>
+                    <span class="tech-tag">MQ135 (CO₂)</span>
+                    <span class="tech-tag">Soil Moisture Sensor</span>
+                    <span class="tech-tag">Ambient Light Sensor</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">IoT</span>
+                </div>
+
+                <div class="project-features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Real-time monitoring of greenhouse environmental conditions</li>
+                        <li>Temperature and humidity sensing using DHT22</li>
+                        <li>CO₂ level monitoring with MQ135 sensor</li>
+                        <li>Soil moisture and ambient light detection</li>
+                        <li>Remote control of greenhouse devices via Wi-Fi</li>
+                    </ul>
+                </div>
+
+                <div class="project-features">
+                    <h3>Technical Implementation</h3>
+                    <ul>
+                        <li>ESP32-based sensor data acquisition and device control</li>
+                        <li>Control of humidifier, fan, heater, and UV light</li>
+                        <li>OLED display for on-site real-time parameter visualization</li>
+                        <li>React web application for remote monitoring and control</li>
+                        <li>Optimized automation for mushroom greenhouse environments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-image">
+                <div class="slider-container">
+                    <div class="slide"><img src="media/projects/myco/IMG_20251212_000208_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251212_000228_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251212_000238_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251213_002143_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251213_003818_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251213_003823_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251213_003927_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251213_004128_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251213_012602_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/myco/IMG_20251213_012612_HDR.jpg"
+                            alt="Myco Mushroom Smart Greenhouse Monitoring System"></div>
+                    <div class="slide">
+                        <iframe width="1252" height="704"
+                            src="https://www.youtube.com/embed/5XEgS_yvfno?autoplay=1&mute=1" title="Myco App"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <button class="slider-arrow prev-arrow"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-arrow next-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Industrial Monitoring Project -->
+    <section id="industrial-monitoring" class="project-detail-section">
+        <div class="project-header">
+            <h1>Industrial Machinery Monitoring System</h1>
+            <p>Real-time data acquisition & intelligent machine monitoring using ESP32</p>
+        </div>
+
+        <div class="project-content">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p>
+                    A smart industrial monitoring system designed to continuously capture and analyze
+                    real-time machine parameters such as temperature, vibration, and current consumption.
+                    The system is built using an ESP32 microcontroller and transmits live data to a
+                    Python-based GUI dashboard, enabling proactive maintenance, anomaly detection,
+                    and improved operational reliability.
+                </p>
+
+                <div class="tech-stack">
+                    <span class="tech-tag">ESP32</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Industrial IoT</span>
+                    <span class="tech-tag">Embedded Systems</span>
+                    <span class="tech-tag">Sensors</span>
+                </div>
+
+                <div class="project-features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Real-time monitoring of industrial machinery parameters</li>
+                        <li>Temperature sensing using LM35 sensor</li>
+                        <li>Vibration analysis for fault detection</li>
+                        <li>Current monitoring for load and efficiency analysis</li>
+                        <li>Live visualization through a Python GUI dashboard</li>
+                    </ul>
+                </div>
+
+                <div class="project-features">
+                    <h3>Technical Implementation</h3>
+                    <ul>
+                        <li>ESP32-based data acquisition and processing</li>
+                        <li>Interfacing LM35, vibration sensor, and current sensor module</li>
+                        <li>Real-time data transmission to a PC-based application</li>
+                        <li>Python GUI for visualization and anomaly detection</li>
+                        <li>Scalable design suitable for Industrial IoT applications</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-image">
+                <div class="slider-container">
+                    <div class="slide">
+                        <iframe width="432" height="768"
+                            src="https://www.youtube.com/embed/WaDJ_TFSYWs?autoplay=1&mute=1"
+                            title="lv 0 20251202110351" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <button class="slider-arrow prev-arrow"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-arrow next-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Air Quality Monitoring Project -->
+    <section id="air-quality-monitoring" class="project-detail-section">
+        <div class="project-header">
+            <h1>Air Quality Monitoring System</h1>
+            <p>IoT-based real-time emission monitoring and analysis platform</p>
+        </div>
+
+        <div class="project-content">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p>
+                    An IoT-based air quality monitoring system developed using an ESP32 microcontroller
+                    and multiple gas sensors to measure harmful emissions in real time. The system
+                    transmits sensor data to a cloud-connected React dashboard powered by Supabase,
+                    enabling live visualization, historical analysis, and automated emission reporting.
+                </p>
+
+                <div class="tech-stack">
+                    <span class="tech-tag">ESP32</span>
+                    <span class="tech-tag">MQ7</span>
+                    <span class="tech-tag">MQ135</span>
+                    <span class="tech-tag">MQ5</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Supabase</span>
+                    <span class="tech-tag">IoT</span>
+                </div>
+
+                <div class="project-features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Real-time air quality and gas emission monitoring</li>
+                        <li>Detection of CO, air pollutants, and combustible gases</li>
+                        <li>Live data visualization on a React-based dashboard</li>
+                        <li>Cloud data storage and management using Supabase</li>
+                        <li>Automated PDF report generation for emission analysis</li>
+                    </ul>
+                </div>
+
+                <div class="project-features">
+                    <h3>Technical Implementation</h3>
+                    <ul>
+                        <li>ESP32 for sensor data acquisition and Wi-Fi communication</li>
+                        <li>Interfacing MQ7, MQ135, and MQ5 gas sensors</li>
+                        <li>Real-time data synchronization with Supabase backend</li>
+                        <li>React dashboard for monitoring and analytics</li>
+                        <li>PDF report generation for compliance and analysis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-image">
+                <div class="slider-container">
+                    <div class="slide"><img src="media/projects/aq0.png" alt="Air Quality Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/aq1.jpg" alt="Air Quality Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/aq2.jpg" alt="Air Quality Monitoring System"></div>
+                    <div class="slide"><img src="media/projects/aq3.jpg" alt="Air Quality Monitoring System"></div>
+                </div>
+                <button class="slider-arrow prev-arrow"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-arrow next-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Smart Fan Project -->
+    <section id="smart-fan" class="project-detail-section">
+        <div class="project-header">
+            <h1>Smart Fan With Face Recognition</h1>
+            <p>IoT-based intelligent fan control system</p>
+        </div>
+        <div class="project-content">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p>An innovative IoT-based smart fan system that uses facial recognition technology to automatically
+                    adjust fan settings based on user preferences and environmental conditions.</p>
+
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">OpenCV</span>
+                    <span class="tech-tag">Arduino</span>
+                    <span class="tech-tag">IoT</span>
+                </div>
+
+                <div class="project-features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Real-time facial recognition for user identification</li>
+                        <li>Automatic fan speed adjustment based on user preferences</li>
+                        <li>Temperature and humidity monitoring</li>
+                        <li>Mobile app integration for remote control</li>
+                        <li>Energy consumption optimization</li>
+                    </ul>
+                </div>
+
+                <div class="project-features">
+                    <h3>Technical Implementation</h3>
+                    <ul>
+                        <li>Face detection using OpenCV and DNN</li>
+                        <li>Arduino-based fan control system</li>
+                        <li>Raspberry Pi for processing and connectivity</li>
+                        <li>MQTT protocol for IoT communication</li>
+                        <li>Flask backend for API endpoints</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="project-image">
+                <div class="slider-container">
+                    <div class="slide"><img src="media/projects/sf0.png" alt="Smart Fan Project"></div>
+                    <div class="slide"><img src="media/projects/sf1.jpg" alt="Smart Fan Project"></div>
+                    <div class="slide"><img src="media/projects/sf2.jpg" alt="Smart Fan Project"></div>
+                    <div class="slide"><img src="media/projects/sf3.jpg" alt="Smart Fan Project"></div>
+                    <div class="slide"><img src="media/projects/sf4.jpg" alt="Smart Fan Project"></div>
+                </div>
+                <button class="slider-arrow prev-arrow"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-arrow next-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- YUFI Project -->
+    <section id="yufi" class="project-detail-section">
+        <div class="project-header">
+            <h1>YUFI Online Learning Platform</h1>
+            <p>Comprehensive e-learning solution</p>
+        </div>
+        <div class="project-content">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p>A comprehensive e-learning platform designed to provide interactive and engaging educational
+                    experiences for students and teachers.</p>
+
+                <div class="tech-stack">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">Express</span>
+                </div>
+
+                <div class="project-features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Interactive video lessons and quizzes</li>
+                        <li>Real-time progress tracking</li>
+                        <li>Discussion forums and chat system</li>
+                        <li>Course management system</li>
+                        <li>Assessment and grading tools</li>
+                    </ul>
+                </div>
+
+                <div class="project-features">
+                    <h3>Technical Implementation</h3>
+                    <ul>
+                        <li>React frontend with Redux state management</li>
+                        <li>Node.js backend with Express framework</li>
+                        <li>MongoDB database for flexible data storage</li>
+                        <li>JWT authentication system</li>
+                        <li>WebSocket for real-time features</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="project-image">
+                <div class="slider-container">
+                    <div class="slide">
+                        <iframe src="https://dasun-anupiya.github.io/yufi/" frameborder="0"></iframe>
+                    </div>
+                </div>
+                <button class="slider-arrow prev-arrow"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-arrow next-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crypsys Project -->
+    <section id="crypsys" class="project-detail-section">
+        <div class="project-header">
+            <h1>Crypsys Website</h1>
+            <p>Modern cybersecurity services platform</p>
+        </div>
+        <div class="project-content">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p>A modern and responsive website showcasing cybersecurity services and solutions, featuring a clean
+                    design and intuitive user interface.</p>
+
+                <div class="tech-stack">
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">PHP</span>
+                </div>
+
+                <div class="project-features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Responsive design for all devices</li>
+                        <li>Interactive service showcase</li>
+                        <li>Contact form with validation</li>
+                        <li>Blog section for security tips</li>
+                        <li>Client testimonials</li>
+                    </ul>
+                </div>
+
+                <div class="project-features">
+                    <h3>Technical Implementation</h3>
+                    <ul>
+                        <li>Modern CSS with Flexbox and Grid</li>
+                        <li>JavaScript for interactive elements</li>
+                        <li>PHP backend for form handling</li>
+                        <li>SEO optimization</li>
+                        <li>Performance optimization</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="project-image">
+                <div class="slider-container">
+                    <div class="slide">
+                        <iframe src="https://crypsys.link" frameborder="0"></iframe>
+                    </div>
+                </div>
+                <button class="slider-arrow prev-arrow"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-arrow next-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+        // Smooth scroll to section based on URL hash
+        document.addEventListener('DOMContentLoaded', function () {
+            const hash = window.location.hash;
+            if (hash) {
+                const element = document.querySelector(hash);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            // Slider Logic
+            const sliders = document.querySelectorAll('.project-image');
+
+            sliders.forEach(sliderWrapper => {
+                const container = sliderWrapper.querySelector('.slider-container');
+                if (!container) return;
+
+                const slides = container.querySelectorAll('.slide');
+                const prevBtn = sliderWrapper.querySelector('.prev-arrow');
+                const nextBtn = sliderWrapper.querySelector('.next-arrow');
+
+                // If only 1 slide, hide arrows and return
+                if (slides.length <= 1) {
+                    if (prevBtn) prevBtn.style.display = 'none';
+                    if (nextBtn) nextBtn.style.display = 'none';
+                    return;
+                }
+
+                let currentIndex = 0;
+                let autoSlideInterval;
+
+                const updateSlider = () => {
+                    container.style.transform = `translateX(-${currentIndex * 100}%)`;
+                };
+
+                const nextSlide = () => {
+                    currentIndex = (currentIndex + 1) % slides.length;
+                    updateSlider();
+                };
+
+                const prevSlide = () => {
+                    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                    updateSlider();
+                };
+
+                // Event Listeners
+                if (nextBtn) nextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    resetTimer();
+                });
+
+                if (prevBtn) prevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    resetTimer();
+                });
+
+                // Auto Slide
+                const startTimer = () => {
+                    // Auto slide every 3 seconds
+                    autoSlideInterval = setInterval(nextSlide, 3000);
+                };
+
+                const resetTimer = () => {
+                    clearInterval(autoSlideInterval);
+                    startTimer();
+                };
+
+                // Start auto slide
+                startTimer();
+
+                // Pause on hover
+                sliderWrapper.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+                sliderWrapper.addEventListener('mouseleave', startTimer);
+            });
+        });
+    </script>
+</body>
+
+</html>
